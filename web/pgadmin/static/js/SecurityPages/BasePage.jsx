@@ -16,9 +16,11 @@ const StyledBox = styled(Box)(({theme}) => ({
   '& .BasePage-pageContent': {
     display: 'flex',
     flexDirection: 'column',
-    padding: '16px',
+    padding: '24px',
     backgroundColor: contentBg,
-    borderRadius: theme.shape.borderRadius,
+    borderRadius: '16px',
+    border: '1px solid rgba(255,255,255,0.15)',
+    boxShadow: '0 24px 70px -20px rgba(7, 24, 39, 0.45)',
     maxHeight: '100%',
     minWidth: '450px',
     maxWidth: '450px',
@@ -37,8 +39,11 @@ const StyledBox = styled(Box)(({theme}) => ({
     '& .BasePage-button': {
       backgroundColor: loginBtnBg,
       color: '#fff',
-      padding: '4px 8px',
+      padding: '8px 8px',
+      borderRadius: '10px',
       width: '100%',
+      textTransform: 'none',
+      fontWeight: 600,
       '&:hover': {
         backgroundColor: darken(loginBtnBg, 0.1),
       },
@@ -77,14 +82,14 @@ export default function BasePage({pageImage, title,  children, messages}) {
     });
   }, [messages]);
   return (
-    <StyledBox >
-      <Box display="flex" minWidth="80%" gap="40px" alignItems="center" padding="20px 80px">
-        <Box flexGrow={1} height="80%" textAlign="center">
+    <StyledBox className="bg-gradient-to-br from-slate-900/20 via-transparent to-slate-800/30">
+      <Box className="mx-auto flex min-h-full w-full max-w-6xl items-center gap-10 px-6 py-8 lg:px-16">
+        <Box className="hidden flex-1 text-center md:block" height="80%">
           {pageImage}
         </Box>
-        <Box className='BasePage-pageContent'>
+        <Box className='BasePage-pageContent backdrop-blur-sm'>
           <Box className='BasePage-item'><div className='BasePage-logo' /></Box>
-          <Box className='BasePage-item'>{title}</Box>
+          <Box className='BasePage-item text-2xl font-semibold'>{title}</Box>
           <Box display="flex" flexDirection="column" minHeight={0}>{children}</Box>
         </Box>
       </Box>

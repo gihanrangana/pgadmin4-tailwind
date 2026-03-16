@@ -26,7 +26,9 @@ export default function ToolErrorView({error, panelId, panelDocker}){
 
   let err_msg = gettext(`An error occurred while opening the tool: ${error}`);
   return  (<StyledBox>
-    <FormHelperText variant="outlined" error= {true}  style={{marginLeft: '4px'}} >{HTMLReactParse(err_msg)}</FormHelperText>
+    <Box className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 shadow-sm dark:border-red-900/60 dark:bg-red-950/40">
+      <FormHelperText variant="outlined" error={true} className="!m-0">{HTMLReactParse(err_msg)}</FormHelperText>
+    </Box>
   </StyledBox>);
 }
 
