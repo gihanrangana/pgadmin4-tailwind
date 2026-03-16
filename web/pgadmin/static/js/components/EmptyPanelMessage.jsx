@@ -25,9 +25,9 @@ const StyledBox = styled(Box)(({theme}) => ({
 export default function EmptyPanelMessage({text, style}) {
 
   return (
-    <StyledBox style={style}>
-      <InfoRoundedIcon style={{height: '1.2rem'}}/>
-      <span style={{marginLeft: '4px'}}>{text}</span>
+    <StyledBox className="rounded-lg border border-slate-300/60 bg-white/70 px-3 py-2 shadow-sm dark:border-slate-700/50 dark:bg-slate-900/40" style={style}>
+      <InfoRoundedIcon className="text-sky-600 dark:text-sky-400" style={{height: '1.2rem'}}/>
+      <span className="ml-1 text-slate-700 dark:text-slate-200">{text}</span>
     </StyledBox>
   );
 }

@@ -29,7 +29,7 @@ export default function LoginPage({userLanguage, langOptions, forgotPassUrl, csr
         marginLeft: 'auto'
       }} textCenter />}
       <BasePage title={gettext('Login')} pageImage={<LoginImage style={{height: '100%', width: '100%'}} />} {...props}>
-        <form style={{display:'flex', gap:'15px', flexDirection:'column'}} action={loginUrl} method="POST">
+        <form className="flex flex-col gap-4" action={loginUrl} method="POST">
           {showLoginForm &&
           <>
             <input name="csrf_token" defaultValue={csrfToken} hidden/>
@@ -37,8 +37,8 @@ export default function LoginPage({userLanguage, langOptions, forgotPassUrl, csr
               controlProps={{autoComplete: null}} />
             <InputText name="password" value={form.password} onChange={(v)=>onTextChange('password', v)} type="password" placeholder={gettext('Password')}
               controlProps={{autoComplete: null}} />
-            <Box textAlign="right" marginTop="-10px">
-              <a style={{color: 'inherit'}} href={forgotPassUrl}>{gettext('Forgotten your password?')}</a>
+            <Box textAlign="right" marginTop="-6px">
+              <a className="text-slate-100/90 no-underline hover:text-white" href={forgotPassUrl}>{gettext('Forgotten your password?')}</a>
             </Box>
             <InputSelectNonSearch name="language" options={langOptions} value={form.language} onChange={(v)=>onTextChange('language', v.target.value)} />
             <SecurityButton name="internal_button" value="Login" disabled={!(form.email && form.password)}>{gettext('Login')}</SecurityButton>
