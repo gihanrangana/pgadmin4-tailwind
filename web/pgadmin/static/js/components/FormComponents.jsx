@@ -129,7 +129,7 @@ export function FormInput({ children, error, className, label, helpMessage, requ
     return (
       (<>
         <StyledGrid size={{ lg: labelGridBasis, md: labelGridBasis, sm: 12, xs: 12}}>
-          <InputLabel id={lid} htmlFor={lid ? undefined : cid} className={'Form-label ' + (error ? 'Form-labelError' : null)} required={required}>
+          <InputLabel id={lid} htmlFor={lid ? undefined : cid} className={'Form-label text-slate-700 dark:text-slate-200 font-medium ' + (error ? 'Form-labelError' : null)} required={required}>
             {label}
             <FormIcon type={MESSAGE_TYPE.ERROR} style={{ marginLeft: 'auto', visibility: error ? 'unset' : 'hidden' }} />
           </InputLabel>
@@ -138,18 +138,18 @@ export function FormInput({ children, error, className, label, helpMessage, requ
           <FormControl error={Boolean(error)} fullWidth>
             {React.cloneElement(children, { cid, helpid })}
           </FormControl>
-          <FormHelperText id={helpid} variant="outlined">{HTMLReactParse(helpMessage || '')}</FormHelperText>
+          <FormHelperText id={helpid} variant="outlined" className="text-slate-500 dark:text-slate-400">{HTMLReactParse(helpMessage || '')}</FormHelperText>
         </StyledGrid>
       </>)
     );
   }
 
-  let labelComponent = <InputLabel id={lid} htmlFor={lid ? undefined : cid} className={'Form-label ' + (error ? 'Form-labelError' : null)} required={required}>
+  let labelComponent = <InputLabel id={lid} htmlFor={lid ? undefined : cid} className={'Form-label text-slate-700 dark:text-slate-200 font-medium ' + (error ? 'Form-labelError' : null)} required={required}>
     {label}
     <FormIcon type={MESSAGE_TYPE.ERROR} style={{ marginLeft: 'auto', visibility: error ? 'unset' : 'hidden' }} />
   </InputLabel>;
   return (
-    <StyledGrid container spacing={0} className={className} data-testid="form-input" width="100%">
+    <StyledGrid container spacing={0} className={['py-1', className].filter(Boolean).join(' ')} data-testid="form-input" width="100%">
       <Grid size={{ lg: labelGridBasis, md: labelGridBasis, sm: 12, xs: 12 }}>
         {
           labelTooltip ?
@@ -162,8 +162,8 @@ export function FormInput({ children, error, className, label, helpMessage, requ
         <FormControl error={Boolean(error)} fullWidth>
           {React.cloneElement(children, { cid, helpid })}
         </FormControl>
-        <FormHelperText id={helpid} variant="outlined">{HTMLReactParse(helpMessage || '')}</FormHelperText>
-        {errorMessage && <FormHelperText variant="outlined" error= {true} style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>{HTMLReactParse(errorMessage)}</FormHelperText> }
+        <FormHelperText id={helpid} variant="outlined" className="text-slate-500 dark:text-slate-400">{HTMLReactParse(helpMessage || '')}</FormHelperText>
+        {errorMessage && <FormHelperText variant="outlined" error={true} className="break-words">{HTMLReactParse(errorMessage)}</FormHelperText> }
       </Grid>
     </StyledGrid>
   );

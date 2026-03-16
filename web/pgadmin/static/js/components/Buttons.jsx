@@ -127,7 +127,7 @@ const StyledButton = styled(Button)(({theme, color}) => ({
 /* pgAdmin primary button */
 export function PrimaryButton({ref, ...props}) {
   let {children, className, size, noBorder, ...otherProps} = props;
-  let allClassName = ['Buttons-primaryButton', className];
+  let allClassName = ['Buttons-primaryButton', 'rounded-lg normal-case font-semibold shadow-sm transition-colors', className];
   if(size == 'xs') {
     size = undefined;
     allClassName.push('Buttons-xsButton');
@@ -150,7 +150,7 @@ PrimaryButton.propTypes = {
 export function DefaultButton({ref, ...props}) {
   let {children, className, size, noBorder, color, ...otherProps} = props;
   let variant = 'outlined';
-  let allClassName = ['Buttons-defaultButton', className];
+  let allClassName = ['Buttons-defaultButton', 'rounded-lg normal-case shadow-sm transition-colors', className];
   if(size == 'xs') {
     size = undefined;
     allClassName.push('Buttons-xsButton');
